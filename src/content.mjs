@@ -8,7 +8,7 @@ export const LESSONS = [
     ["A","好久不见 ！ 你 最近 怎么样 ？","Lâu rồi không gặp! Dạo này bạn thế nào?"],
     ["B","还 不错 ， 就是 工作 有点儿 忙 。 你 呢 ？","Cũng ổn, chỉ là công việc hơi bận. Còn bạn?"],
     ["A","我 也 很 忙 。 你 还 在 学 中文 吗 ？","Mình cũng bận lắm. Bạn vẫn còn học tiếng Trung à?"],
-    ["B","我 停 了 两 年 ， 现在 想 重新 开始 。","Mình nghỉ hai năm rồi, giờ muốn bắt đầu lại."],
+    ["B","我 两 年 没 学 了 ， 现在 想 重新 开始 。","Mình hai năm không học rồi, giờ muốn bắt đầu lại."],
     ["A","太 好 了 ！ 我们 可以 一起 练习 说 中文 。","Tuyệt quá! Chúng ta có thể cùng luyện nói tiếng Trung."],
     ["B","好 啊 ， 我们 每天 练习 三十 分钟 吧 。","Được đó, mỗi ngày mình luyện ba mươi phút nhé."]
   ],
@@ -20,7 +20,7 @@ export const LESSONS = [
     ["他 有点儿 着急 ， 也 有点儿 不 好意思 。","Anh ấy hơi sốt ruột, cũng hơi ngại."],
     ["他 的 朋友 说 ： “ 别 着急 ， 每天 练习 一点儿 就 好 。 ”","Bạn anh ấy nói: “Đừng vội, mỗi ngày luyện một chút là được.”"],
     ["从 那天 开始 ， 小明 每天 听 三十 分钟 中文 。","Từ hôm đó, Tiểu Minh mỗi ngày nghe ba mươi phút tiếng Trung."],
-    ["一 个 月 以后 ， 他 已经 能 说 很多 话 了 。","Một tháng sau, anh ấy đã có thể nói được rất nhiều rồi."]
+    ["一 个 月 以后 ， 他 已经 能 用 中文 聊天 了 。","Một tháng sau, anh ấy đã có thể trò chuyện bằng tiếng Trung rồi."]
   ], gloss: [["以前","trước đây"],["后来","sau đó"],["发现","phát hiện"],["忘","quên"],["着急","sốt ruột, lo lắng"],["不好意思","ngại, xấu hổ"],["别","đừng"],["已经","đã"]] },
   role: "Bạn là một người bạn Trung Quốc lâu ngày gặp lại người học. Hỏi thăm dạo này thế nào, công việc ra sao, có còn học tiếng Trung không."
 },
@@ -53,12 +53,12 @@ export const LESSONS = [
   goal: "Gọi món, nói khẩu vị, tính tiền",
   words: [["服务员","nhân viên phục vụ"],["菜单","thực đơn"],["点菜","gọi món"],["辣","cay"],["好吃","ngon"],["米饭","cơm"],["一共","tổng cộng"],["买单","tính tiền"]],
   dialog: [
-    ["A","服务员 ， 请 给 我 菜单 。","Phục vụ ơi, cho tôi xin thực đơn."],
-    ["B","好 的 。 您 想 吃 点儿 什么 ？","Vâng ạ. Anh muốn ăn gì ạ?"],
+    ["A","服务员 ， 我 要 点菜 。","Phục vụ ơi, tôi muốn gọi món."],
+    ["B","好 的 ， 这 是 菜单 。 您 想 吃 点儿 什么 ？","Vâng, đây là thực đơn. Anh muốn ăn gì ạ?"],
     ["A","我 要 一 个 宫保鸡丁 ， 不 要 太 辣 。","Cho tôi một đĩa gà Cung Bảo, đừng cay quá."],
     ["B","好 的 。 还 要 别的 吗 ？","Vâng. Anh còn cần gì nữa không ạ?"],
     ["A","再 来 两 碗 米饭 和 一 瓶 水 。","Thêm hai bát cơm và một chai nước."],
-    ["B","一共 八十五 块 。 您 怎么 付 ？","Tổng cộng tám mươi lăm tệ. Anh trả bằng gì ạ?"]
+    ["B","一共 八十五 块 。 您 用 微信 还是 支付宝 ？","Tổng cộng tám mươi lăm tệ. Anh trả bằng WeChat hay Alipay ạ?"]
   ],
   story: { zh: "太辣了", vi: "Cay quá", lines: [
     ["小王 第一 次 去 四川 。","Tiểu Vương lần đầu đến Tứ Xuyên."],
@@ -147,14 +147,14 @@ export const LESSONS = [
 {
   id: 7, unit: 2, zh: "看医生", vi: "Đi khám bệnh",
   goal: "Mô tả triệu chứng, hiểu lời khuyên của bác sĩ",
-  words: [["舒服","dễ chịu, khỏe"],["头疼","đau đầu"],["发烧","sốt"],["感冒","cảm cúm"],["医生","bác sĩ"],["药","thuốc"],["休息","nghỉ ngơi"],["好好儿","cho tử tế, đàng hoàng"]],
+  words: [["舒服","dễ chịu, khỏe"],["头疼","đau đầu"],["发烧","sốt"],["感冒","cảm cúm"],["医生","bác sĩ"],["药","thuốc"],["休息","nghỉ ngơi"],["好好儿","(làm) cho thật tốt, cẩn thận"]],
   dialog: [
     ["A","你 哪儿 不 舒服 ？","Bạn thấy khó chịu ở đâu?"],
     ["B","我 头疼 ， 还 有点儿 发烧 。","Tôi đau đầu, còn hơi sốt."],
     ["A","从 什么 时候 开始 的 ？","Bắt đầu từ lúc nào?"],
     ["B","从 昨天 晚上 开始 的 ， 一直 没 睡好 。","Từ tối hôm qua, mãi không ngủ ngon được."],
     ["A","你 感冒 了 。 这 是 药 ， 一 天 吃 三 次 。","Bạn bị cảm rồi. Đây là thuốc, ngày uống ba lần."],
-    ["B","谢谢 医生 。 我 回去 好好儿 休息 。","Cảm ơn bác sĩ. Tôi về nghỉ ngơi cho tử tế."]
+    ["B","谢谢 医生 。 我 回去 好好儿 休息 。","Cảm ơn bác sĩ. Tôi sẽ về nghỉ ngơi thật tốt."]
   ],
   story: { zh: "多喝热水", vi: "Uống nhiều nước nóng", lines: [
     ["大卫 在 中国 工作 了 一 年 。","David làm việc ở Trung Quốc một năm rồi."],
@@ -162,16 +162,16 @@ export const LESSONS = [
     ["他 头疼 的 时候 ， 朋友 说 ： “ 多 喝 热水 。 ”","Khi anh đau đầu, bạn nói: “Uống nhiều nước nóng vào.”"],
     ["他 感冒 的 时候 ， 朋友 也 说 ： “ 多 喝 热水 。 ”","Khi anh bị cảm, bạn cũng nói: “Uống nhiều nước nóng vào.”"],
     ["有 一 次 他 工作 压力 很 大 ， 心情 不 好 。","Có lần áp lực công việc lớn, tâm trạng anh không tốt."],
-    ["同事 拍 拍 他 说 ： “ 别 想 太 多 ， 多 喝 热水 。 ”","Đồng nghiệp vỗ vai anh nói: “Đừng nghĩ nhiều, uống nhiều nước nóng vào.”"],
+    ["同事 拍拍 他 说 ： “ 别 想 太 多 ， 多 喝 热水 。 ”","Đồng nghiệp vỗ vai anh nói: “Đừng nghĩ nhiều, uống nhiều nước nóng vào.”"],
     ["大卫 笑 了 ， 心情 好 了 很多 。","David bật cười, tâm trạng tốt lên nhiều."],
     ["现在 ， 他 也 常常 对 别人 说 这 句 话 。","Bây giờ, anh ấy cũng hay nói câu này với người khác."]
-  ], gloss: [["万能","vạn năng"],["热水","nước nóng"],["压力","áp lực"],["心情","tâm trạng"],["同事","đồng nghiệp"],["拍","vỗ"],["常常","thường xuyên"],["别人","người khác"]] },
+  ], gloss: [["万能","vạn năng"],["热水","nước nóng"],["压力","áp lực"],["心情","tâm trạng"],["同事","đồng nghiệp"],["拍拍","vỗ nhẹ"],["常常","thường xuyên"],["别人","người khác"]] },
   role: "Bạn là bác sĩ ở một phòng khám Trung Quốc. Hỏi triệu chứng, hỏi bắt đầu từ khi nào, kê thuốc và dặn nghỉ ngơi."
 },
 {
   id: 8, unit: 2, zh: "在公司", vi: "Ở công ty",
   goal: "Nói về công việc, cuộc họp, đồng nghiệp",
-  words: [["公司","công ty"],["开会","họp"],["经理","giám đốc, quản lý"],["同事","đồng nghiệp"],["加班","tăng ca"],["完成","hoàn thành"],["已经","đã"],["准备","chuẩn bị"]],
+  words: [["公司","công ty"],["开会","họp"],["经理","quản lý, trưởng phòng"],["同事","đồng nghiệp"],["加班","tăng ca"],["完成","hoàn thành"],["帮忙","giúp đỡ"],["准备","chuẩn bị"]],
   dialog: [
     ["A","下午 两 点 开会 ， 你 准备 好 了 吗 ？","Hai giờ chiều họp, bạn chuẩn bị xong chưa?"],
     ["B","还 没 呢 ， 报告 还 差 一点儿 。","Chưa đâu, báo cáo còn thiếu một chút."],
@@ -195,7 +195,7 @@ export const LESSONS = [
 {
   id: 9, unit: 2, zh: "打电话约朋友", vi: "Gọi điện hẹn bạn",
   goal: "Gọi điện, hẹn thời gian địa điểm, đổi lịch",
-  words: [["喂","alo"],["约","hẹn"],["时间","thời gian"],["见面","gặp mặt"],["地方","chỗ, địa điểm"],["改","đổi"],["迟到","đến muộn"],["等","đợi"]],
+  words: [["喂","alo"],["约","hẹn"],["联系","liên lạc"],["见面","gặp mặt"],["地方","chỗ, địa điểm"],["改","đổi"],["迟到","đến muộn"],["等","đợi"]],
   dialog: [
     ["A","喂 ， 是 小林 吗 ？ 我 是 阿明 。","Alo, Tiểu Lâm phải không? Mình là A Minh."],
     ["B","阿明 ！ 好久 没 联系 了 ， 有 什么 事 吗 ？","A Minh! Lâu lắm không liên lạc, có chuyện gì vậy?"],
@@ -219,7 +219,7 @@ export const LESSONS = [
 {
   id: 10, unit: 2, zh: "去旅行", vi: "Đi du lịch",
   goal: "Đặt phòng khách sạn, mua vé, kể về chuyến đi",
-  words: [["旅行","du lịch"],["宾馆","khách sạn"],["房间","phòng"],["护照","hộ chiếu"],["机票","vé máy bay"],["行李","hành lý"],["风景","phong cảnh"],["拍照","chụp ảnh"]],
+  words: [["旅行","du lịch"],["订","đặt (phòng, vé)"],["房间","phòng"],["护照","hộ chiếu"],["附近","gần đây"],["行李","hành lý"],["风景","phong cảnh"],["拍照","chụp ảnh"]],
   dialog: [
     ["A","你好 ， 我 在 网上 订 了 一 个 房间 。","Xin chào, tôi đã đặt một phòng trên mạng."],
     ["B","请 给 我 看看 您 的 护照 。","Xin cho tôi xem hộ chiếu của anh."],
@@ -243,7 +243,7 @@ export const LESSONS = [
 {
   id: 11, unit: 2, zh: "我的爱好", vi: "Sở thích của tôi",
   goal: "Nói về sở thích, bao lâu một lần, so sánh",
-  words: [["爱好","sở thích"],["游泳","bơi"],["音乐","âm nhạc"],["唱歌","hát"],["比","so với, hơn"],["更","càng, hơn"],["感兴趣","hứng thú"],["次","lần"]],
+  words: [["爱好","sở thích"],["游泳","bơi"],["音乐","âm nhạc"],["唱歌","hát"],["比","so với, hơn"],["更","càng, hơn"],["感兴趣","có hứng thú (对…感兴趣)"],["次","lần"]],
   dialog: [
     ["A","你 有 什么 爱好 ？","Bạn có sở thích gì?"],
     ["B","我 喜欢 游泳 ， 一 个 星期 游 三 次 。","Mình thích bơi, một tuần bơi ba lần."],

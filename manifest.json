@@ -1,1 +1,31 @@
-{"name":"Học nghe nói tiếng Hoa","short_name":"Học tiếng Hoa","start_url":"./","display":"standalone","background_color":"#fff7f2","theme_color":"#d7322b","icons":[{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]}
+{
+ "id": "./",
+ "name": "Học nghe nói tiếng Hoa",
+ "short_name": "Học tiếng Hoa",
+ "lang": "vi",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#fff7f2",
+ "theme_color": "#d7322b",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

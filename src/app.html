@@ -11,13 +11,14 @@
 <style>
 :root{color-scheme:light dark;
 --red:#d7322b;--red2:#b4231d;--gold:#f6b400;--ok:#16935f;--bad:#d7322b;
---bg:light-dark(#fff7f2,#150d0b);--card:light-dark(#ffffff,#241815);--ink:light-dark(#1d1412,#f7ece8);--mute:light-dark(#7a6a66,#b8a5a0);
---line:light-dark(#f0dfd8,#3a2924);--sky:light-dark(#dff0fb,#1b2a36);--grass:light-dark(#bfe3b4,#22361f);--soft:light-dark(#fdebe5,#33201b);--okbg:light-dark(#e2f5ec,#11301f);--badbg:light-dark(#fde5e3,#3a1714)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+--bg:#fff7f2;--card:#ffffff;--ink:#1d1412;--mute:#7a6a66;--line:#f0dfd8;--sky:#dff0fb;--grass:#bfe3b4;--soft:#fdebe5;--okbg:#e2f5ec;--badbg:#fde5e3}
+/* no light-dark(): it needs iOS 17.5+ */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#150d0b;--card:#241815;--ink:#f7ece8;--mute:#b8a5a0;--line:#3a2924;--sky:#1b2a36;--grass:#22361f;--soft:#33201b;--okbg:#11301f;--badbg:#3a1714}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark;--bg:#150d0b;--card:#241815;--ink:#f7ece8;--mute:#b8a5a0;--line:#3a2924;--sky:#1b2a36;--grass:#22361f;--soft:#33201b;--okbg:#11301f;--badbg:#3a1714}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-.zh,.hz{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.zh,.hz{font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 h1,h2,h3{line-height:1.1;margin:0}
@@ -102,7 +103,7 @@ h1,h2,h3{line-height:1.1;margin:0}
 .opts{display:grid;gap:12px}
 .opts.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .opt{min-height:60px;padding:12px 16px;border-radius:16px;border:2px solid var(--line);box-shadow:0 4px 0 var(--line);background:var(--card);text-align:left;font-size:17px;font-weight:600}
-.opt.zhopt{text-align:center;font-size:28px;font-family:"Noto Sans SC",sans-serif}
+.opt.zhopt{text-align:center;font-size:28px;font-family:"PingFang SC","Noto Sans SC",sans-serif}
 .opt.sel{border-color:var(--red);background:var(--soft);box-shadow:0 4px 0 var(--red)}
 .opt.right{border-color:var(--ok);background:var(--okbg);box-shadow:0 4px 0 var(--ok)}
 .opt.wrong{border-color:var(--bad);background:var(--badbg)}
@@ -111,7 +112,7 @@ h1,h2,h3{line-height:1.1;margin:0}
 .sent{display:flex;flex-wrap:wrap;align-items:flex-end;gap:2px 3px;line-height:1.2}
 .g{display:inline-flex;align-items:flex-end}.w{display:inline-flex;flex-direction:column;align-items:center;padding:3px 2px;border-radius:8px;transition:background .12s,color .12s}
 .w .p{font-size:12px;color:var(--mute);white-space:nowrap;min-height:15px}
-.w .h{font-family:"Noto Sans SC",sans-serif;font-size:24px}
+.w .h{font-family:"PingFang SC","Noto Sans SC",sans-serif;font-size:24px}
 .nopy .w .p{display:none}
 .w.on{background:var(--gold);color:#2a1b00}.w.on .p{color:#5a4200}
 .w.pu .h{padding:0}
@@ -129,7 +130,7 @@ h1,h2,h3{line-height:1.1;margin:0}
 /* arrange */
 .slot{min-height:74px;border-bottom:2px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;padding:8px 0;margin-bottom:20px}
 .bank{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.tile{min-height:52px;padding:6px 14px;border-radius:14px;border:2px solid var(--line);box-shadow:0 3px 0 var(--line);background:var(--card);font-family:"Noto Sans SC",sans-serif;font-size:22px;display:inline-flex;flex-direction:column;align-items:center;line-height:1.15}
+.tile{min-height:52px;padding:6px 14px;border-radius:14px;border:2px solid var(--line);box-shadow:0 3px 0 var(--line);background:var(--card);font-family:"PingFang SC","Noto Sans SC",sans-serif;font-size:22px;display:inline-flex;flex-direction:column;align-items:center;line-height:1.15}
 .tile small{font-family:"Be Vietnam Pro";font-size:11px;color:var(--mute)}
 .tile.used{visibility:hidden}
 /* speak */
@@ -200,7 +201,7 @@ h1,h2,h3{line-height:1.1;margin:0}
 .msg .zh{font-size:20px}.msg .py{font-size:13px;color:var(--red)}.msg .vi{font-size:14px;color:var(--mute)}
 .msg .fx{font-size:14px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
 .inrow{display:flex;gap:8px;align-items:center;width:100%}
-.inrow input{flex:1;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font-size:16px;font-family:"Noto Sans SC","Be Vietnam Pro",sans-serif}
+.inrow input{flex:1;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font-size:16px;font-family:"PingFang SC","Noto Sans SC","Be Vietnam Pro",sans-serif}
 .round{width:48px;height:48px;border-radius:14px;background:var(--red);color:#fff;display:grid;place-items:center;flex:none}
 .round svg{width:24px;height:24px}.round.live{background:var(--gold);color:#2a1b00}
 /* plan */
@@ -220,6 +221,15 @@ h1,h2,h3{line-height:1.1;margin:0}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:90;font-size:14px;max-width:90%}
 .toast[hidden]{display:none}
 .warn{background:var(--badbg);border-radius:14px;padding:10px 12px;font-size:14px;margin:10px 0}
+/* functional minimum for new parts (designer to restyle) */
+.hidetext .sent,.hidetext .tr{filter:blur(9px);user-select:none}
+.passes{display:flex;gap:8px;justify-content:center;margin:4px 0 8px}.passes span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--line);color:var(--mute)}.passes span.on{background:var(--red);color:#fff}.passes span.done{background:var(--ok);color:#fff}
+.pairopt{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}.pairopt .hz{font-size:34px}.pairopt .vi{font-size:13px;color:var(--mute)}
+.sdnote{font-size:13px;color:var(--mute)}
+.lvl{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:10px 0}.lvl i{display:block;height:100%;width:0;background:var(--ok);transition:width .08s}
+.backup{display:flex;gap:8px;flex-wrap:wrap}
+#sets select,.sheet textarea{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px}
+.help{text-align:left;margin-top:14px}
 </style>
 </head>
 <body>
@@ -305,7 +315,7 @@ const I = {
 };
 
 const V = '3';
-const pic = (c, cls = '') => c ? '<img class="pic ' + cls + '" src="img/' + c + '.svg?v=' + V + '" alt="" draggable="false">' : '';
+const pic = (c, cls = '') => c ? '<img class="pic ' + cls + '" src="img/' + c + '.svg?v=' + V + '" alt="" draggable="false" loading="lazy" decoding="async">' : '';
 const sceneHTML = (arr, cls = '') => '<div class="scene ' + cls + '">' + (arr || []).map((c, i) => pic(c, 'sp' + i)).join('') + '</div>';
 /* sound effects */
 let FX = null;
@@ -319,11 +329,18 @@ function sfx(kind) {
 /* dictionary of all known words */
 const DICT = {};
 for (const L of DATA) { for (const w of L.words) DICT[w[0]] = { py: w[1], vi: w[2], L: L.id, img: w[3] }; for (const w of L.story.gloss) if (!DICT[w[0]]) DICT[w[0]] = { py: w[1], vi: w[2], L: L.id, img: w[3] }; }
+const GLOSS = window.GLOSS || {};
+// dictionary lookup: lesson words first, then the general glossary
+const lookup = z => DICT[z] || (GLOSS[z] ? { py: GLOSS[z][0], vi: GLOSS[z][1] } : null);
 
 /* ---------- state ---------- */
 const KEY = 'hoa-hsk-v1';
 let S = { done: {}, xp: 0, days: {}, words: {}, set: { rate: 1, py: true, tr: true, engine: 'auto' }, at: 0 };
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) S = { ...S, ...s, set: { ...S.set, ...(s.set || {}) } }; } catch (e) {}
+S.v = 1;
+// words saved from stories keep their own pinyin/meaning so they survive reloads
+for (const [z, w] of Object.entries(S.words)) if (!DICT[z]) { const g = lookup(z) || (w.vi ? { py: w.py || '', vi: w.vi } : null); if (g) DICT[z] = g; }
+try { navigator.storage?.persist?.().catch(() => {}); } catch (e) {}
 let db = null, dbDoc = null, saveT = 0;
 function save() {
   S.at = Date.now();
@@ -344,10 +361,13 @@ function save() {
   } catch (e) {}
 })();
 const addXP = n => { S.xp += n; save(); };
-let lastTick = 0;
+let lastTick = 0, lastAct = Date.now();
+const touchAct = () => { lastAct = Date.now(); };
+addEventListener('pointerdown', touchAct, true); addEventListener('keydown', touchAct, true);
 function tickMinutes(active) {
   const now = Date.now();
-  if (active && lastTick) { const d = Math.min(now - lastTick, 20000); S.days[today()] = (S.days[today()] || 0) + d / 60000; }
+  // only count time when the learner touched the app or audio played in the last 90 s
+  if (active && lastTick && now - lastAct < 90000) { const d = Math.min(now - lastTick, 20000); S.days[today()] = (S.days[today()] || 0) + d / 60000; }
   lastTick = active ? now : 0;
 }
 setInterval(() => { if (lastTick) { tickMinutes(true); save(); if (!$('#v-learn').hidden) renderToday(); } }, 15000);
@@ -357,23 +377,32 @@ function streak() {
   for (;;) { const k = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); if (S.days[k] > 0.5) { n++; d.setDate(d.getDate() - 1); } else break; }
   return n;
 }
-function learnWord(zh) { if (!S.words[zh]) { S.words[zh] = { b: 0, due: Date.now() }; } }
+function learnWord(zh, info) { if (!S.words[zh]) { S.words[zh] = { b: 0, due: Date.now() }; if (info && !DICT[zh]) { S.words[zh].py = info.py; S.words[zh].vi = info.vi; DICT[zh] = { py: info.py, vi: info.vi }; } } }
 
 /* iOS: let sound play through the speaker even when the ring/silent switch is on */
 const setSess = t => { try { if (navigator.audioSession && navigator.audioSession.type !== t) navigator.audioSession.type = t; } catch (e) {} };
 setSess('playback');
-let unlocked = false;
+const KEEP_SRC = 'data:audio/wav;base64,UklGRsQPAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YaAPAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
+// silent looping <audio> keeps the page in the "playback" session so the ring/silent switch does not mute speech
+function keepAlive() {
+  if (M.rec || M.pending) return;
+  setSess('playback');
+  try { let el = window.__keep; if (!el) { el = new Audio(KEEP_SRC); el.loop = true; el.volume = 0.01; el.setAttribute('playsinline', ''); window.__keep = el; } if (el.paused) el.play().catch(() => {}); } catch (e) {}
+}
+let ttsPrimed = false;
 const unlockAudio = () => {
-  if (unlocked) return; unlocked = true; setSess('playback');
-  try { const el = new Audio('data:audio/wav;base64,UklGRsQPAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YaAPAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA'); el.loop = true; el.volume = 0.01; el.setAttribute('playsinline', ''); el.play().catch(() => { unlocked = false; }); window.__keep = el; } catch (e) { unlocked = false; }
+  keepAlive();
+  // iOS only lets speech start from a user gesture; speak a silent utterance once inside the first tap
+  if (!ttsPrimed && A.ws && !M.rec) { ttsPrimed = true; try { if (A.ws.paused) A.ws.resume(); const u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.lang = 'zh-CN'; A.ws.speak(u); } catch (e) {} }
 };
 addEventListener('pointerdown', unlockAudio, true); addEventListener('keydown', unlockAudio, true);
 /* ---------- audio ---------- */
 const A = {
-  ws: 'speechSynthesis' in window ? window.speechSynthesis : null, voice: null, tts: null, cur: null, token: 0,
+  ws: 'speechSynthesis' in window ? window.speechSynthesis : null, voice: null, voices: [], tts: null, cur: null, token: 0,
   init() {
-    const load = () => { const vs = this.ws?.getVoices() || []; this.voice = vs.find(v => /zh[-_]CN/i.test(v.lang) && /xiaoxiao|tingting|google|natural|online/i.test(v.name)) || vs.find(v => /zh[-_](CN|Hans)/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang) && !/HK|yue/i.test(v.lang)) || null; renderVoiceWarn(); };
-    if (this.ws) { load(); this.ws.addEventListener?.('voiceschanged', load); }
+    const load = () => { const vs = this.ws?.getVoices() || []; this.voices = vs.filter(v => /^zh/i.test(v.lang) && !/HK|TW|yue/i.test(v.lang));
+      this.voice = (S.set.voice && vs.find(v => v.voiceURI === S.set.voice)) || vs.find(v => /zh[-_]CN/i.test(v.lang) && /xiaoxiao|tingting|google|natural|online|premium|enhanced/i.test(v.name)) || vs.find(v => /zh[-_](CN|Hans)/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang) && !/HK|yue/i.test(v.lang)) || null; renderVoiceWarn(); return vs.length; };
+    if (this.ws) { load(); this.ws.addEventListener?.('voiceschanged', load); let n = 0; const poll = setInterval(() => { if (load() || ++n > 12) clearInterval(poll); if (!$('#v-plan').hidden) renderPlan(); }, 300); }
     window.claude?.use?.('tts').then(t => { this.tts = t; renderVoiceWarn(); }).catch(() => {});
   },
   engine() {
@@ -387,7 +416,8 @@ const A = {
   stop() { this.token++; try { this.ws?.cancel(); } catch (e) {} try { this.tts?.stop(); } catch (e) {} },
   // speak text; onChar(i) gets estimated char index
   say(text, { rate = S.set.rate, onChar } = {}) {
-    this.stop(); const my = ++this.token; const eng = this.engine();
+    const wasBusy = !!(this.ws && (this.ws.speaking || this.ws.pending));
+    this.stop(); const my = ++this.token; const eng = this.engine(); touchAct();
     const len = text.length; const cps = 4.2 * rate; let t0 = 0, timer = 0, gotB = false;
     const startEst = () => { t0 = performance.now(); if (!onChar) return; timer = setInterval(() => { if (gotB || my !== this.token) return; onChar(Math.min(len - 1, Math.floor((performance.now() - t0) / 1000 * cps))); }, 60); };
     const end = () => { clearInterval(timer); };
@@ -397,7 +427,10 @@ const A = {
         const u = new SpeechSynthesisUtterance(text); u.lang = 'zh-CN'; if (this.voice) u.voice = this.voice; u.rate = rate * (this.voice && /google/i.test(this.voice.name) ? 0.95 : 0.9);
         u.onstart = startEst; u.onend = fin; u.onerror = fin;
         u.onboundary = e => { if (onChar && my === this.token && typeof e.charIndex === 'number') { gotB = true; onChar(e.charIndex); } };
-        this.ws.speak(u);
+        keepAlive();
+        const go = () => { if (my !== this.token) return fin(); try { if (this.ws.paused) this.ws.resume(); } catch (e) {} this.ws.speak(u); };
+        // iOS sometimes drops an utterance queued right after cancel()
+        if (wasBusy) setTimeout(go, 60); else go();
         setTimeout(() => { if (!t0 && my === this.token) startEst(); }, 900);
         setTimeout(() => { if (my === this.token) fin(); }, 3000 + len * 600 / rate);
       } else if (eng === 'tts') {
@@ -467,7 +500,7 @@ function toneVariants(py) {
 let toastT = 0;
 function toast(m) { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2600); }
 function sheet(html) { $('#sheetc').innerHTML = html; $('#sheet').hidden = false; }
-$('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') $('#sheet').hidden = true; });
+$('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') { $('#sheet').hidden = true; M.abort(); } });
 function stars(n) { return '<span class="stars">' + [0, 1, 2].map(i => '<span class="' + (i < n ? '' : 'o') + '">' + I.star + '</span>').join('') + '</span>'; }
 const SEG = [['Khởi động', 2], ['Từ mới: hình, nghe, đọc', 8], ['Ngữ pháp', 3], ['Luyện nghe', 6], ['Luyện nói', 5], ['Truyện tranh và câu hỏi', 4], ['Đóng vai', 2]];
 const segHTML = () => SEG.map(([n, m]) => '<div class="st"><span class="m">' + m + ' phút</span><div class="bar2"><i style="width:' + (m / 8 * 100) + '%"></i><span>' + n + '</span></div></div>').join('');
@@ -498,7 +531,9 @@ $('#go').addEventListener('click', () => openLessonSheet(nextLesson().id));
 function openLessonSheet(id) {
   const L = DATA.find(x => x.id === id);
   sheet('<div class="kind">Bài ' + L.id + ' · Phần ' + L.unit + '</div><h2 class="zh" style="font-size:34px">' + esc(L.zh) + '</h2><p style="margin:4px 0 0;color:var(--mute)">' + esc(L.vi) + ' · ' + esc(L.goal) + '</p><div class="steps">' + segHTML() + '</div><p style="font-size:14px;color:var(--mute);margin:0 0 12px">Từ mới: ' + L.words.map(w => '<span class="zh">' + esc(w[0]) + '</span>').join(' · ') + '</p><button class="btn w" id="startL">' + (S.done[id] ? 'Học lại bài này' : 'Bắt đầu buổi học') + '</button>');
-  $('#startL').onclick = () => { $('#sheet').hidden = true; startLesson(L); };
+  const cur = loadCur(id);
+  if (cur) { $('#startL').textContent = 'Học tiếp (bước ' + (cur.i + 1) + '/' + cur.steps.length + ')'; $('#startL').insertAdjacentHTML('afterend', '<button class="btn ghost w" id="restartL" style="margin-top:10px">Học lại từ đầu</button>'); $('#restartL').onclick = () => { $('#sheet').hidden = true; clearCur(); startLesson(L); }; }
+  $('#startL').onclick = () => { $('#sheet').hidden = true; startLesson(L, cur); };
 }
 
 /* ---------- lesson engine ---------- */
@@ -506,8 +541,8 @@ let LS = null; // current lesson session
 function buildSteps(L) {
   const st = [{ t: 'intro' }];
   const prev = DATA.find(x => x.id === L.id - 1);
-  const pool = DATA.flatMap(x => x.words);
   if (prev) for (const w of pick(prev.words, 3)) st.push({ t: w[3] ? 'lp' : 'lm', w, warm: 1 });
+  for (const i of pick((L.pairs || []).map((_, i) => i), 4)) st.push({ t: 'pair', i, a: Math.random() < 0.5 ? 0 : 1 });
   const ws = L.words;
   for (const g of [ws.slice(0, 4), ws.slice(4)]) {
     for (const w of g) st.push({ t: 'learn', w });
@@ -515,37 +550,57 @@ function buildSteps(L) {
     const lp = pick(withPic, Math.min(2, withPic.length));
     for (const w of shuffle(g)) st.push(lp.includes(w) ? { t: 'lp', w } : { t: 'lm', w });
     for (const w of pick(g, 2)) st.push({ t: 'tone', w });
-    for (const w of pick(g, 2)) st.push({ t: 'hz', w, g });
+    for (const w of pick(g, 1)) st.push({ t: 'hz', w });
   }
   st.push({ t: 'gram' });
   L.gram.ex.forEach((e, i) => { if (e[0].some(t => t[0] === L.gram.blank[0])) st.push({ t: 'gq', i }); });
   st.push({ t: 'dialog' });
   const lines = L.dialog.map((d, i) => i);
-  for (const i of pick(lines, 3)) st.push({ t: 'comp', i });
+  for (const i of pick(lines, 2)) st.push({ t: 'comp', i });
   for (const i of pick(lines.filter(i => L.dialog[i][1].filter(t => !isPunct(t[0])).length <= 9), 3)) st.push({ t: 'arr', i });
-  for (const i of pick(lines, 4)) st.push({ t: 'speak', i });
+  (L.sandhi || []).slice(0, 2).forEach((_, i) => st.push({ t: 'sandhi', i }));
+  const short = lines.filter(i => L.dialog[i][1].filter(t => !isPunct(t[0])).length <= 12);
+  for (const i of pick(short.length >= 3 ? short : lines, 3)) st.push({ t: 'speak', i });
+  const qa = shuffle((L.qa || []).map((_, i) => i));
+  for (const i of qa.slice(0, 2)) st.push({ t: 'qa', i });
   st.push({ t: 'story' });
   (L.story.quiz || []).forEach((q, i) => st.push({ t: 'sq', i }));
+  for (const i of qa.slice(2, 3)) st.push({ t: 'qa', i });
   st.push({ t: 'role' });
   st.push({ t: 'end' });
-  st.pool = pool;
   return st;
 }
-function startLesson(L) {
-  LS = { L, steps: buildSteps(L), i: 0, right: 0, total: 0, t0: Date.now(), xp: 0 };
+/* in-progress lesson, so a lesson survives iOS killing the app */
+const CUR = 'hoa-cur';
+function saveCur() {
+  if (!LS) return; if (LS.steps[LS.i].t === 'end' || LS.i === 0) return;
+  try { localStorage.setItem(CUR, JSON.stringify({ id: LS.L.id, V, steps: LS.steps, i: LS.i, right: LS.right, total: LS.total, xp: LS.xp, t0: LS.t0, at: Date.now() })); } catch (e) {}
+}
+function loadCur(id) { try { const r = JSON.parse(localStorage.getItem(CUR)); if (r && r.id === id && r.V === V && r.i > 0 && r.i < r.steps.length - 1 && Date.now() - r.at < 14 * 864e5) return r; } catch (e) {} return null; }
+function clearCur() { try { localStorage.removeItem(CUR); } catch (e) {} }
+function startLesson(L, r) {
+  const pool = DATA.flatMap(x => x.words);
+  LS = r ? { L, pool, steps: r.steps, i: r.i, right: r.right, total: r.total, xp: r.xp, t0: Date.now() - Math.max(0, r.at - r.t0) } : { L, pool, steps: buildSteps(L), i: 0, right: 0, total: 0, t0: Date.now(), xp: 0 };
+  if (!r) clearCur();
   $('#ov').hidden = false; document.body.style.overflow = 'hidden';
   tickMinutes(true); showStep();
 }
-function closeLesson() { A.stop(); D.stop(); LS = null; READ = null; $('#ov').hidden = true; document.body.style.overflow = ''; tickMinutes(false); save(); render(); }
+function closeLesson() { A.stop(); D.stop(); M.abort(); try { window.confetti?.reset?.(); } catch (e) {} LS = null; READ = null; $('#ov').hidden = true; $('#sheet').hidden = true; document.body.style.overflow = ''; tickMinutes(false); save(); render(); if (pendingReload) location.reload(); }
 $('#ovx').addEventListener('click', () => {
-  if (LS && LS.i > 0 && LS.steps[LS.i].t !== 'end') { sheet('<h2 style="font-size:24px">Dừng buổi học?</h2><p>Thời gian học hôm nay vẫn được tính. Lần sau bạn sẽ học lại bài này từ đầu.</p><div style="display:flex;gap:10px"><button class="btn ghost w" id="cn">Học tiếp</button><button class="btn w" id="qt">Dừng</button></div>'); $('#cn').onclick = () => $('#sheet').hidden = true; $('#qt').onclick = () => { $('#sheet').hidden = true; closeLesson(); }; }
+  if (LS && LS.i > 0 && LS.steps[LS.i].t !== 'end') { sheet('<h2 style="font-size:24px">Dừng buổi học?</h2><p>Thời gian học hôm nay vẫn được tính. Lần sau bạn có thể học tiếp từ chỗ này.</p><div style="display:flex;gap:10px"><button class="btn ghost w" id="cn">Học tiếp</button><button class="btn w" id="qt">Dừng</button></div>'); $('#cn').onclick = () => $('#sheet').hidden = true; $('#qt').onclick = () => { $('#sheet').hidden = true; closeLesson(); }; }
   else closeLesson();
 });
 setInterval(() => { if (!$('#ov').hidden && (LS || READ)) { const s = Math.floor((Date.now() - (LS || READ).t0) / 1000); $('#clock').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); } }, 1000);
 function setProg() { const p = LS ? LS.i / (LS.steps.length - 1) : 0; $('#prog i').style.width = (p * 100) + '%'; }
 function foot(html, cls = '') { $('#foot').className = 'foot ' + cls; $('#footin').innerHTML = html; }
-function next() { A.stop(); LS.i++; showStep(); }
-function contBtn(label = 'Tiếp tục', dis = false) { foot('<span class="fb"></span><button class="btn" id="nx"' + (dis ? ' disabled' : '') + '>' + label + '</button>'); $('#nx').onclick = next; }
+function next() {
+  A.stop(); M.abort();
+  const cur = LS.steps[LS.i];
+  // speaking-type steps keep the best score of all tries and count it once
+  if (cur.best != null && !cur.counted) { cur.counted = 1; LS.total++; if (cur.best >= 70) { LS.right++; LS.xp += 3; } }
+  LS.i++; showStep();
+}
+function contBtn(label = 'Tiếp tục', dis = false, cls = '') { foot('<span class="fb"></span><button class="btn' + (cls ? ' ' + cls : '') + '" id="nx"' + (dis ? ' disabled' : '') + '>' + label + '</button>'); $('#nx').onclick = next; }
 function judge(ok, rightText) {
   LS.total++; if (ok) { LS.right++; LS.xp += 2; LS.combo = (LS.combo || 0) + 1; } else LS.combo = 0;
   sfx(ok ? 'ok' : 'bad');
@@ -556,8 +611,9 @@ function judge(ok, rightText) {
 function playBtns(fn, auto = true) {
   // big play + slow
   const h = '<div class="prow"><button class="play" id="pl" aria-label="Nghe">' + I.play + '</button><button class="play sm" id="ps" aria-label="Nghe chậm">' + I.slow + '</button></div>';
+  const tok = LS?.tok;
   setTimeout(() => {
-    const pl = $('#pl'), ps = $('#ps');
+    const pl = $('#pl'), ps = $('#ps'); if (!pl || (LS && LS.tok !== tok)) return;
     const go = async (r) => { pl.classList.add('on'); await fn(r); pl.classList.remove('on'); };
     if (pl) pl.onclick = () => go(S.set.rate); if (ps) ps.onclick = () => go(Math.max(0.6, S.set.rate * 0.7));
     if (auto) go(S.set.rate);
@@ -566,6 +622,8 @@ function playBtns(fn, auto = true) {
 }
 function showStep() {
   setProg(); const st = LS.steps[LS.i]; const L = LS.L; const S_ = $('#stage'); S_.scrollTop = 0;
+  const tok = LS.tok = (LS.tok || 0) + 1; const alive = () => !!LS && LS.tok === tok;
+  M.abort(); saveCur();
   const say = (w, r) => A.say(w[0], { rate: r });
   if (st.t === 'intro') {
     S_.innerHTML = '<div class="done-hero"><div class="zh">' + esc(L.zh) + '</div><h2 style="font-size:26px;margin-top:8px">Bài ' + L.id + ' · ' + esc(L.vi) + '</h2><p style="color:var(--mute)">' + esc(L.goal) + '</p></div><div class="steps">' + segHTML() + '</div><p class="note">Đeo tai nghe và tìm chỗ yên tĩnh để luyện nói.</p>';
@@ -577,11 +635,11 @@ function showStep() {
     contBtn();
     wireSpeak([[st.w[0], st.w[1]]], null);
   } else if (st.t === 'lm') {
-    const opts = shuffle([st.w, ...pick(LS.steps.pool.filter(x => x[2] !== st.w[2] && x[0] !== st.w[0]), 3)]);
+    const opts = shuffle([st.w, ...pick(LS.pool.filter(x => x[2] !== st.w[2] && x[0] !== st.w[0]), 3)]);
     S_.innerHTML = '<div class="kind">' + (st.warm ? 'Khởi động · ôn bài trước' : 'Luyện nghe') + '</div><p class="q">Bạn nghe thấy từ gì?</p>' + playBtns(r => say(st.w, r)) + '<div class="opts" style="margin-top:20px">' + opts.map((o, k) => '<button class="opt" data-k="' + k + '">' + esc(o[2]) + '</button>').join('') + '</div>';
     choice(opts.map(o => o === st.w), () => { if (st.w[3]) { const d = document.createElement('div'); d.className = 'wpic sm'; d.innerHTML = pic(st.w[3]); $('#stage .q').after(d); } return esc(st.w[0]) + ' · ' + esc(st.w[1]) + ' · ' + esc(st.w[2]); });
   } else if (st.t === 'lp') {
-    const others = pick(LS.steps.pool.filter(x => x[3] && x[0] !== st.w[0] && x[3] !== st.w[3]), 3);
+    const others = pick(LS.pool.filter(x => x[3] && x[0] !== st.w[0] && x[3] !== st.w[3]), 3);
     const opts = shuffle([st.w, ...others]);
     S_.innerHTML = '<div class="kind">' + (st.warm ? 'Khởi động · ôn bài trước' : 'Nghe và chọn hình') + '</div><p class="q">Bạn nghe thấy từ nào?</p>' + playBtns(r => say(st.w, r)) + '<div class="opts g2" style="margin-top:16px">' + opts.map((o, k) => '<button class="opt picopt" data-k="' + k + '">' + pic(o[3]) + '</button>').join('') + '</div>';
     choice(opts.map(o => o === st.w), () => esc(st.w[0]) + ' · ' + esc(st.w[1]) + ' · ' + esc(st.w[2]));
@@ -589,7 +647,7 @@ function showStep() {
     const G = L.gram;
     S_.innerHTML = '<div class="kind">Ngữ pháp</div><div class="gram"><div class="gp zh">' + esc(G.p) + '</div><p>' + esc(G.vi) + '</p></div>' + G.ex.map((e, i) => '<div class="card gex ' + cls() + '" data-i="' + i + '"><div style="display:flex;gap:10px;align-items:center"><button class="play sm" data-i="' + i + '">' + I.play + '</button><div style="flex:1">' + sentHTML(e[0]) + '<div class="tr">' + esc(e[1]) + '</div></div></div></div>').join('');
     S_.querySelectorAll('.gex .play').forEach(b => b.onclick = () => { const i = +b.dataset.i; playToks(G.ex[i][0], b.closest('.gex')); });
-    setTimeout(() => S_.querySelector('.gex .play')?.click(), 300);
+    setTimeout(() => alive() && S_.querySelector('.gex .play')?.click(), 300);
     contBtn();
   } else if (st.t === 'gq') {
     const G = L.gram, e = G.ex[st.i]; const bi = e[0].findIndex(t => t[0] === G.blank[0]);
@@ -608,17 +666,17 @@ function showStep() {
     S_.innerHTML = '<div class="kind">Nghe thanh điệu</div><p class="q">Chọn pinyin đúng với âm bạn nghe</p>' + (st.w[3] ? '<div class="wpic sm">' + pic(st.w[3]) + '</div>' : '') + '<div class="big"><span class="hz" style="font-size:52px">' + esc(st.w[0]) + '</span></div>' + playBtns(r => say(st.w, r)) + '<div class="opts g2" style="margin-top:20px">' + opts.map((o, k) => '<button class="opt" style="text-align:center;font-size:20px" data-k="' + k + '">' + esc(o) + '</button>').join('') + '</div>';
     choice(opts.map(o => o === st.w[1]), () => esc(st.w[1]));
   } else if (st.t === 'hz') {
-    const opts = shuffle([st.w, ...pick(LS.L.words.filter(x => x !== st.w), 3)]);
+    const opts = shuffle([st.w, ...pick(LS.L.words.filter(x => x[0] !== st.w[0]), 3)]);
     S_.innerHTML = '<div class="kind">Nhận mặt chữ</div><p class="q">Chọn chữ có nghĩa “' + esc(st.w[2]) + '”</p>' + (st.w[3] ? '<div class="wpic sm">' + pic(st.w[3]) + '</div>' : '') + '<p class="note">Chạm một lần để nghe, chọn rồi bấm Kiểm tra.</p><div class="opts g2">' + opts.map((o, k) => '<button class="opt zhopt" data-k="' + k + '">' + esc(o[0]) + '</button>').join('') + '</div>';
     choice(opts.map(o => o === st.w), () => esc(st.w[0]) + ' · ' + esc(st.w[1]), k => A.say(opts[k][0]));
   } else if (st.t === 'dialog') {
     S_.innerHTML = '<div class="kind">Hội thoại</div><p class="q">Nghe cả đoạn hội thoại. Chạm vào câu để nghe lại.</p><div class="rdctl" style="margin-bottom:14px">' + readerToggles() + '</div><div class="dl ' + cls() + '" id="dl">' + L.dialog.map((d, i) => '<div class="bub ' + d[0] + '" data-i="' + i + '"><span class="av">' + d[0] + '</span><div class="bb">' + sentHTML(d[1]) + '<div class="tr">' + esc(d[2]) + '</div></div></div>').join('') + '</div><div class="prow" style="margin-top:18px"><button class="btn gold" id="pall">' + I.play + 'Nghe cả bài</button></div>';
     wireToggles('#dl');
     let heard = false;
-    const playLine = async i => { const b = $('#dl').children[i]; document.querySelectorAll('.bub').forEach(x => x.classList.remove('now')); b.classList.add('now'); b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); const ok = await playToks(L.dialog[i][1], b); b.classList.remove('now'); return ok; };
+    const playLine = async i => { const b = alive() && $('#dl')?.children[i]; if (!b) return false; document.querySelectorAll('.bub').forEach(x => x.classList.remove('now')); b.classList.add('now'); b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); const ok = await playToks(L.dialog[i][1], b); b.classList.remove('now'); return ok; };
     $('#dl').onclick = e => { const b = e.target.closest('.bub'); if (b) playLine(+b.dataset.i); };
     $('#pall').onclick = async () => { for (let i = 0; i < L.dialog.length; i++) { if (!(await playLine(i))) return; await sleep(350); } heard = true; $('#nx').disabled = false; };
-    contBtn('Tiếp tục'); setTimeout(() => $('#pall')?.click(), 300); void heard;
+    contBtn('Tiếp tục'); setTimeout(() => alive() && $('#pall')?.click(), 300); void heard;
   } else if (st.t === 'comp') {
     const d = L.dialog[st.i]; const others = pick(L.dialog.filter(x => x !== d), 3);
     const opts = shuffle([d, ...others]);
@@ -635,12 +693,52 @@ function showStep() {
     foot('<span class="fb"></span><button class="btn" id="ck" disabled>Kiểm tra</button>');
     $('#ck').onclick = () => { const s = ans.map(j => bank[j].t[0]).join(''); const ok = s === toks.map(t => t[0]).join(''); judge(ok, esc(textOf(d[1]))); if (ok) A.say(textOf(d[1])); };
   } else if (st.t === 'speak') {
-    const d = L.dialog[st.i];
-    S_.innerHTML = '<div class="kind">Luyện nói</div><p class="q">Nghe rồi đọc to câu này</p><div class="card ' + cls() + '" id="sc">' + sentHTML(d[1]) + '<div class="tr">' + esc(d[2]) + '</div></div>' + '<div class="prow" style="margin-top:14px"><button class="play sm" id="pl">' + I.play + '</button><button class="play sm" id="ps">' + I.slow + '</button></div>' + speakBox(d[1]);
-    $('#pl').onclick = () => playToks(d[1], $('#sc')); $('#ps').onclick = () => playToks(d[1], $('#sc'), { rate: S.set.rate * 0.7 });
-    setTimeout(() => playToks(d[1], $('#sc')), 300);
-    contBtn('Bỏ qua');
-    wireSpeak(d[1], sc => { LS.total++; if (sc >= 70) { LS.right++; LS.xp += 3; } contBtn('Tiếp tục'); });
+    const d = L.dialog[st.i]; let pass = 1;
+    const PASS = ['', 'Lượt 1 · Nghe trước, chưa nhìn chữ', 'Lượt 2 · Nghe chậm, nhìn chữ và đọc theo', 'Lượt 3 · Tốc độ thường, không pinyin, đọc to'];
+    S_.innerHTML = '<div class="kind">Luyện nói · đọc đuổi</div><div class="passes" id="passes">' + [1, 2, 3].map(k => '<span data-p="' + k + '">' + k + '</span>').join('') + '</div><p class="q" id="pq"></p><div class="card" id="sc">' + sentHTML(d[1]) + '<div class="tr">' + esc(d[2]) + '</div></div>' + '<div class="prow" style="margin-top:14px"><button class="play sm" id="pl" aria-label="Nghe">' + I.play + '</button><button class="play sm" id="ps" aria-label="Nghe chậm">' + I.slow + '</button><button class="btn ghost" id="pnext">Lượt tiếp</button></div>' + speakBox(d[1]);
+    const rate = () => pass === 2 ? S.set.rate * 0.7 : S.set.rate;
+    const setPass = k => {
+      pass = k;
+      $('#passes').querySelectorAll('span').forEach(x => x.className = +x.dataset.p < k ? 'done' : +x.dataset.p === k ? 'on' : '');
+      $('#pq').textContent = PASS[k];
+      $('#sc').className = 'card ' + cls() + (k === 1 ? ' hidetext' : '') + (k === 3 ? ' nopy' : '');
+      $('#pnext').hidden = k === 3;
+      setTimeout(() => alive() && playToks(d[1], $('#sc'), { rate: rate() }), 250);
+    };
+    $('#pl').onclick = () => playToks(d[1], $('#sc'), { rate: rate() }); $('#ps').onclick = () => playToks(d[1], $('#sc'), { rate: S.set.rate * 0.7 });
+    $('#sc').onclick = () => { if (pass === 1) $('#sc').classList.remove('hidetext'); };
+    $('#pnext').onclick = () => setPass(pass + 1);
+    setPass(1);
+    contBtn('Bỏ qua', false, 'ghost');
+    wireSpeak(d[1], sc => { st.best = Math.max(st.best ?? 0, sc ?? 0); contBtn('Tiếp tục'); if (pass < 3 && (sc ?? 0) >= 70) setTimeout(() => alive() && pass < 3 && setPass(pass + 1), 1800); });
+  } else if (st.t === 'qa') {
+    const [qT, qVi, mT, mVi, kws] = L.qa[st.i];
+    S_.innerHTML = '<div class="kind">Hỏi đáp</div><p class="q">Nghe câu hỏi rồi trả lời bằng tiếng Trung</p>' + playBtns(r => playToks(qT, $('#qac'), { rate: r })) + '<div class="card qa-q hidetext ' + cls() + '" id="qac">' + sentHTML(qT) + '<div class="tr">' + esc(qVi) + '</div></div><div class="prow" style="margin-top:10px"><button class="btn ghost" id="qrev">Hiện chữ câu hỏi</button></div>' + speakBox(mT) + '<div class="qa-model" id="qam" hidden></div>';
+    $('#qrev').onclick = () => { $('#qac').classList.remove('hidetext'); $('#qrev').hidden = true; };
+    const reveal = ok => {
+      const m = $('#qam'); if (!m || !m.hidden || !alive()) return; m.hidden = false;
+      m.innerHTML = '<div class="kind" style="margin-top:16px">' + (ok === true ? 'Bạn trả lời đúng ý · ' : '') + 'Câu trả lời mẫu</div><div class="card ' + cls() + '" id="qamc">' + sentHTML(mT) + '<div class="tr">' + esc(mVi) + '</div></div>';
+      $('#qac').classList.remove('hidetext'); $('#qrev').hidden = true;
+      m.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      setTimeout(() => alive() && playToks(mT, $('#qamc')), 400);
+    };
+    contBtn('Xem câu mẫu', false, 'ghost'); $('#nx').onclick = () => { reveal(null); contBtn('Tiếp tục'); };
+    wireSpeak(mT, (sc, heard) => {
+      const hit = !!heard && (kws || []).some(k => { const h = hanOnly(k); return h && heard.includes(h); });
+      const ok = hit || (sc ?? 0) >= 60;
+      st.best = Math.max(st.best ?? 0, ok ? 100 : (sc ?? 0)); sfx(ok ? 'ok' : 'bad');
+      reveal(ok); contBtn('Tiếp tục');
+    });
+  } else if (st.t === 'pair') {
+    const P = L.pairs[st.i]; const o = [[P[0], P[1], P[2]], [P[3], P[4], P[5]]]; const a = st.a;
+    S_.innerHTML = '<div class="kind">Phân biệt âm</div><p class="q">Bạn nghe thấy từ nào?</p>' + playBtns(r => A.say(o[a][0], { rate: r })) + '<div class="opts g2 pairs" style="margin-top:18px">' + o.map((x, k) => '<button class="opt pairopt" data-k="' + k + '"><span class="hz zh">' + esc(x[0]) + '</span><span class="py">' + esc(x[1]) + '</span><span class="vi">' + esc(x[2]) + '</span></button>').join('') + '</div>';
+    choice([a === 0, a === 1], () => esc(o[a][0]) + ' · ' + esc(o[a][1]) + ' (khác ' + esc(o[1 - a][0]) + ' · ' + esc(o[1 - a][1]) + ')');
+  } else if (st.t === 'sandhi') {
+    const R_ = L.sandhi[st.i];
+    S_.innerHTML = '<div class="kind">Biến điệu khi nói</div><div class="gram sandhi"><div class="gp">' + esc(R_.rule) + '</div><p>' + esc(R_.vi) + '</p></div>' + R_.items.map((it, k) => '<div class="card sditem" style="display:flex;gap:12px;align-items:center;margin-bottom:10px"><button class="play sm" data-k="' + k + '" aria-label="Nghe">' + I.play + '</button><div style="flex:1"><div class="zh" style="font-size:26px">' + esc(it[0]) + '</div><div class="py">' + esc(it[1]) + '</div>' + (it[2] ? '<div class="sdnote">' + esc(it[2]) + '</div>' : '') + '</div></div>').join('');
+    S_.querySelectorAll('.sditem .play').forEach(b => b.onclick = () => A.say(R_.items[+b.dataset.k][0]));
+    setTimeout(() => alive() && S_.querySelector('.sditem .play')?.click(), 300);
+    contBtn();
   } else if (st.t === 'story') {
     S_.innerHTML = '<div class="kind">Truyện ngắn</div>' + readerHTML(L);
     wireReader(L);
@@ -655,7 +753,9 @@ function showStep() {
     const old = S.done[L.id];
     S.done[L.id] = { stars: Math.max(starsN, old?.stars || 0), acc, at: Date.now() }; addXP(xp);
     sfx('win'); try { window.confetti?.({ particleCount: 120, spread: 80, origin: { y: 0.35 }, colors: ['#d7322b', '#f6b400', '#ffffff', '#2b6cb0'], disableForReducedMotion: true }); } catch (e) {}
-    S_.innerHTML = '<div class="done-hero"><div class="zh">太棒了！</div><h2 style="font-size:26px;margin:8px 0">Xong bài ' + L.id + '</h2>' + stars(starsN).replace('stars"', 'stars big3"') + '</div><div class="stat"><div><b>' + acc + '%</b><span>chính xác</span></div><div><b>' + mins + '</b><span>phút</span></div><div><b>+' + xp + '</b><span>XP</span></div></div><p class="note">Từ mới của bài đã vào mục Ôn từ. Ngày mai hãy mở Ôn từ 5 phút trước khi học bài mới.</p>';
+    clearCur();
+    const nudge = Object.keys(S.done).length >= 2 && Date.now() - (S.lastBackup || 0) > 7 * 864e5 ? '<p class="note">Đã hơn 7 ngày chưa sao lưu tiến độ. Vào Lộ trình › Sao lưu tiến độ.</p>' : '';
+    S_.innerHTML = '<div class="done-hero"><div class="zh">' + ['', '加油！', '不错！', '太棒了！'][starsN] + '</div><h2 style="font-size:26px;margin:8px 0">Xong bài ' + L.id + '</h2>' + stars(starsN).replace('stars"', 'stars big3"') + '</div><div class="stat"><div><b>' + acc + '%</b><span>chính xác</span></div><div><b>' + mins + '</b><span>phút</span></div><div><b>+' + xp + '</b><span>XP</span></div></div><p class="note">Từ mới của bài đã vào mục Ôn từ. Ngày mai hãy mở Ôn từ 5 phút trước khi học bài mới.</p>' + nudge;
     foot('<button class="btn w" id="nx">Xong</button>'); $('#nx').onclick = closeLesson;
   }
 }
@@ -682,7 +782,7 @@ function wireSpeak(toks, done) {
     const chars = [...target].map((c, i) => '<span class="' + (r.ok[i] ? 'ch-ok' : 'ch-bad') + '">' + esc(c) + '</span>').join('');
     $('#res').innerHTML = '<div class="score"><b style="color:' + (r.score >= 80 ? 'var(--ok)' : r.score >= 60 ? '#c48d00' : 'var(--bad)') + '">' + r.score + '</b><div><div class="zh" style="font-size:24px">' + chars + '</div><div style="font-size:14px;color:var(--mute)">' + (r.score >= 80 ? 'Rất tốt!' : r.score >= 60 ? 'Khá rồi, chú ý chỗ màu đỏ.' : 'Nghe lại chậm rồi thử lần nữa.') + '</div></div></div>' + (extra ? extra.html : '');
     if (r.score >= 70) addXP(1);
-    done?.(r.score);
+    done?.(r.score, heard || '');
   };
   const kd = $('#kd');
   if (kd) {
@@ -716,49 +816,72 @@ function wireSpeak(toks, done) {
 /* ---------- native mic (Safari / standalone): record + recognition + tone analysis ---------- */
 const M = {
   ok: (() => { try { return window.top === window.self && !!navigator.mediaDevices?.getUserMedia && window.isSecureContext; } catch (e) { return false; } })(),
-  stream: null, ctx: null, rec: null,
-  start({ onText, onAuto }) {
+  stream: null, ctx: null, rec: null, pending: null, srErr: '', gen: 0,
+  // opens the mic; at most one recording at a time. Rejects with name 'Busy' or 'AbortError' when superseded.
+  start({ onText, onAuto, onLevel } = {}) {
+    if (this.rec || this.pending) return Promise.reject(Object.assign(new Error('busy'), { name: 'Busy' }));
     A.stop(); setSess('play-and-record');
     const AC = window.AudioContext || window.webkitAudioContext;
-    if (!this.ctx) this.ctx = new AC();
-    const resumed = this.ctx.state === 'suspended' ? this.ctx.resume() : Promise.resolve();
-    let text = '', sr = null; const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (SR) { try { sr = new SR(); sr.lang = 'zh-CN'; sr.interimResults = true; sr.continuous = true; sr.maxAlternatives = 1;
-      sr.onresult = e => { let t = ''; for (const r of e.results) t += r[0].transcript; text = t; onText?.(t); }; sr.onerror = () => {}; sr.start(); } catch (e) { sr = null; } }
-    return resumed.then(() => navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } })).then(stream => {
+    if (!this.ctx || this.ctx.state === 'closed') this.ctx = new AC();
+    const my = ++this.gen; this.srErr = '';
+    const resumed = this.ctx.state !== 'running' ? this.ctx.resume().catch(() => {}) : Promise.resolve();
+    const p = resumed.then(() => navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } })).then(stream => {
+      if (my !== this.gen) { stream.getTracks().forEach(t => t.stop()); throw Object.assign(new Error('aborted'), { name: 'AbortError' }); }
       this.stream = stream;
       const ctx = this.ctx, src = ctx.createMediaStreamSource(stream), proc = ctx.createScriptProcessor(4096, 1, 1), mute = ctx.createGain(); mute.gain.value = 0;
       const chunks = []; let voiced = false, quiet = 0; const t0 = performance.now();
       proc.onaudioprocess = e => { const d = e.inputBuffer.getChannelData(0); chunks.push(new Float32Array(d)); let s = 0; for (let i = 0; i < d.length; i++) s += d[i] * d[i]; const rms = Math.sqrt(s / d.length);
+        onLevel?.(rms);
         if (rms > 0.015) { voiced = true; quiet = 0; } else if (voiced) { quiet += d.length / ctx.sampleRate; if (quiet > 1.4) onAuto?.(); }
         if (performance.now() - t0 > 12000) onAuto?.(); };
       src.connect(proc); proc.connect(mute); mute.connect(ctx.destination);
-      this.rec = { src, proc, mute, chunks, sr, text: () => text, rate: ctx.sampleRate };
-    }).catch(e => { try { sr?.abort(); } catch (x) {} setSess('playback'); throw e; });
+      // speech recognition starts only after the mic is open (two captures racing is the risky case on iOS)
+      let text = '', sr = null; const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SR) { try { sr = new SR(); sr.lang = 'zh-CN'; sr.interimResults = true; sr.continuous = true; sr.maxAlternatives = 1;
+        sr.onresult = e => { let t = ''; for (const r of e.results) { const x = r[0].transcript; if (t && x.startsWith(t)) t = x; else if (!t.endsWith(x)) t += x; } text = t; onText?.(t); };
+        sr.onerror = e => { this.srErr = e.error || 'error'; }; sr.start(); } catch (e) { sr = null; this.srErr = 'start'; } }
+      this.rec = { src, proc, mute, chunks, sr, stream, text: () => text, rate: ctx.sampleRate };
+    }).catch(e => { if (my === this.gen) setSess('playback'); throw e; }).finally(() => { if (this.pending === p) this.pending = null; });
+    this.pending = p;
+    return p;
+  },
+  _release(r) {
+    try { r.proc.onaudioprocess = null; r.proc.disconnect(); r.src.disconnect(); r.mute.disconnect(); } catch (e) {}
+    r.stream.getTracks().forEach(t => t.stop()); if (this.stream === r.stream) this.stream = null;
+    try { this.ctx?.suspend?.().catch(() => {}); } catch (e) {}
+    setSess('playback');
   },
   async stop() {
     const r = this.rec; if (!r) return null; this.rec = null;
-    try { r.proc.disconnect(); r.src.disconnect(); r.mute.disconnect(); } catch (e) {}
-    this.stream?.getTracks().forEach(t => t.stop()); this.stream = null; setSess('playback');
+    this._release(r);
     if (r.sr) await new Promise(res => { const t = setTimeout(res, 1500); r.sr.onend = () => { clearTimeout(t); res(); }; try { r.sr.stop(); } catch (e) { res(); } });
     const n = r.chunks.reduce((a, c) => a + c.length, 0); const buf = new Float32Array(n); let o = 0; for (const c of r.chunks) { buf.set(c, o); o += c.length; }
-    return { buf, rate: r.rate, text: r.text() };
+    return { buf, rate: r.rate, text: r.text(), srErr: this.srErr };
+  },
+  // drop any recording (and any mic request still waiting) without scoring
+  abort() {
+    this.gen++; this.pending = null;
+    const r = this.rec; this.rec = null;
+    if (r) { try { r.sr?.abort(); } catch (e) {} this._release(r); }
   },
   play(rec) { if (!this.ctx) return; this.ctx.resume?.(); const b = this.ctx.createBuffer(1, rec.buf.length, rec.rate); b.getChannelData(0).set(rec.buf); const s = this.ctx.createBufferSource(); s.buffer = b; s.connect(this.ctx.destination); s.start(); }
 };
 
 /* pitch track (YIN) */
 function pitchTrack(buf, rate) {
-  const ds = Math.max(1, Math.round(rate / 16000)), sr = rate / ds, x = new Float32Array(Math.floor(buf.length / ds));
+  const ds = Math.max(1, Math.round(rate / 8000)), sr = rate / ds, x = new Float32Array(Math.floor(buf.length / ds));
   for (let i = 0; i < x.length; i++) { let s = 0; for (let k = 0; k < ds; k++) s += buf[i * ds + k]; x[i] = s / ds; }
   const W = Math.round(sr * 0.035), H = Math.round(sr * 0.01), tmin = Math.floor(sr / 450), tmax = Math.ceil(sr / 70);
-  const f0 = [], en = [], d = new Float32Array(tmax + 2);
-  for (let st = 0; st + W + tmax + 1 < x.length; st += H) {
-    let e = 0; for (let i = 0; i < W; i++) e += x[st + i] * x[st + i]; en.push(Math.sqrt(e / W));
+  const en = [];
+  for (let st = 0; st + W + tmax + 1 < x.length; st += H) { let e = 0; for (let i = 0; i < W; i++) e += x[st + i] * x[st + i]; en.push(Math.sqrt(e / W)); }
+  let mx = 0; for (const e of en) if (e > mx) mx = e; const gate = mx * 0.05;
+  const f0 = new Array(en.length).fill(0), d = new Float32Array(tmax + 2);
+  for (let k = 0; k < en.length; k++) {
+    if (en[k] < gate) continue; const st = k * H;
     for (let t = 1; t <= tmax + 1; t++) { let s = 0; for (let i = 0; i < W; i++) { const v = x[st + i] - x[st + i + t]; s += v * v; } d[t] = s; }
     let run = 0; for (let t = 1; t <= tmax + 1; t++) { run += d[t]; d[t] = run ? d[t] * t / run : 1; }
     let best = -1; for (let t = tmin; t < tmax; t++) if (d[t] < 0.2) { while (t + 1 < tmax && d[t + 1] < d[t]) t++; best = t; break; }
-    if (best > 0) { const a = d[best - 1], b = d[best], c = d[best + 1], den = a - 2 * b + c; const p = best + (den ? (a - c) / (2 * den) : 0); f0.push(sr / p); } else f0.push(0);
+    if (best > 0) { const a = d[best - 1], b = d[best], c = d[best + 1], den = a - 2 * b + c; const p = best + (den ? (a - c) / (2 * den) : 0); f0[k] = sr / p; }
   }
   // clean: median smooth + octave jump removal
   const g = f0.map((v, i) => { const w = f0.slice(Math.max(0, i - 2), i + 3).filter(Boolean).sort((a, b) => a - b); if (!v || w.length < 3) return 0; const m = w[w.length >> 1]; return (v / m > 1.6 || v / m < 0.62) ? 0 : v; });
@@ -775,7 +898,7 @@ function sylUnits(toks) {
 }
 function analyse(rec, units) {
   const { f0, en } = pitchTrack(rec.buf, rec.rate); const n = units.length;
-  const mx = Math.max(...en, 1e-6), thr = mx * 0.1;
+  let mx = 1e-6; for (const e of en) if (e > mx) mx = e; const thr = mx * 0.1;
   const a = en.findIndex(e => e > thr); if (a < 0) return null; let b = en.length - 1; while (b > a && en[b] <= thr) b--;
   const len = b - a + 1; if (len < Math.max(15, n * 8)) return { tooShort: true };
   const sm = en.map((_, i) => { let s = 0, c = 0; for (let k = -3; k <= 3; k++) { const v = en[i + k]; if (v != null) { s += v; c++; } } return s / c; });
@@ -825,20 +948,22 @@ window.__t = { analyse, sylUnits };
 function wireNative(toks, mic, show) {
   const units = sylUnits(toks); const target = hanOnly(textOf(toks)); let stopping = false, last = null;
   const fin = async () => {
+    if (!mic.isConnected) { M.abort(); return; }
     if (stopping || !M.rec) return; stopping = true; $('#heard').textContent = 'Đang chấm...';
-    const r = await M.stop(); mic.classList.remove('live'); stopping = false; if (!r) return; last = r;
+    const r = await M.stop(); mic.classList.remove('live'); stopping = false; if (!r || !mic.isConnected) return; last = r;
     const an = analyse(r, units); const heard = normHeard(r.text || '');
     if (!an || an.tooShort || an.noPitch) { $('#heard').textContent = !an ? 'Chưa nghe thấy giọng bạn. Nói to và gần micro hơn nhé.' : an.tooShort ? 'Hơi ngắn, hãy đọc hết cả câu.' : 'Chưa bắt được cao độ giọng, thử lại ở chỗ yên tĩnh hơn.'; if (heard) show(heard); return; }
     const bad = an.segs.filter(x => x.known && !x.ok);
-    const html = '<div class="tones">' + an.segs.map(x => '<span class="' + (!x.known ? '' : x.ok ? 'ch-ok' : 'ch-bad') + '"><b class="zh">' + esc(x.ch) + '</b>' + esc(x.py) + '</span>').join('') + '</div>' + (an.tone != null ? '<p class="note">Thanh điệu đúng ' + an.tone + '%' + (bad.length ? ' · ' + bad.slice(0, 3).map(x => esc(x.py) + ': cần ' + TONE_NAME[x.tone] + ', bạn đọc giống ' + TONE_NAME[x.got]).join(' · ') : '') + '</p>' : '') + (heard ? '' : '<p class="note">Máy chưa nhận ra chữ, điểm chỉ tính theo thanh điệu.</p>');
+    const html = '<div class="tones">' + an.segs.map(x => '<span class="' + (!x.known ? '' : x.ok ? 'ch-ok' : 'ch-bad') + '"><b class="zh">' + esc(x.ch) + '</b>' + esc(x.py) + '</span>').join('') + '</div>' + (an.tone != null ? '<p class="note">Thanh điệu đúng ' + an.tone + '%' + (bad.length ? ' · ' + bad.slice(0, 3).map(x => esc(x.py) + ': cần ' + TONE_NAME[x.tone] + ', bạn đọc giống ' + TONE_NAME[x.got]).join(' · ') : '') + '</p>' : '') + (heard ? '' : '<p class="note">Máy chưa nhận ra chữ' + (r.srErr === 'not-allowed' || r.srErr === 'service-not-allowed' ? ' (chưa cho phép Nhận dạng giọng nói)' : r.srErr === 'network' ? ' (cần có mạng)' : '') + ', điểm chỉ tính theo thanh điệu.</p>');
     $('#heard').textContent = heard ? 'Máy nghe được: ' + r.text : '';
     show(heard || null, { tone: an.tone ?? 0, html });
     const cv = $('#pc'); cv.hidden = false; $('#pbk').hidden = false; drawPitch(cv, an);
   };
   mic.onclick = () => {
     if (M.rec) { fin(); return; }
+    if (M.pending) return;
     $('#res').innerHTML = ''; $('#heard').textContent = 'Đang nghe... đọc xong sẽ tự dừng'; mic.classList.add('live');
-    M.start({ onText: t => { if (M.rec) $('#heard').textContent = t; }, onAuto: fin }).catch(e => { mic.classList.remove('live'); $('#heard').textContent = e?.name === 'NotAllowedError' ? 'Safari chưa được dùng micro. Vào Cài đặt › Safari › Micro, chọn Cho phép, rồi thử lại.' : 'Không mở được micro, thử lại nhé.'; });
+    M.start({ onText: t => { if (M.rec && mic.isConnected) $('#heard').textContent = t; }, onAuto: fin }).catch(e => { if (e?.name === 'AbortError' || e?.name === 'Busy' || !mic.isConnected) return; mic.classList.remove('live'); $('#heard').textContent = e?.name === 'NotAllowedError' ? 'Chưa được dùng micro. Vào Cài đặt › Safari › Micro, chọn Hỏi hoặc Cho phép, rồi thử lại.' : 'Không mở được micro, thử lại nhé.'; });
   };
   $('#pme').onclick = () => last && M.play(last);
   $('#pref').onclick = () => A.say(textOf(toks));
@@ -867,17 +992,17 @@ function wireReader(L) {
     const startAt = +(rd.querySelector('.rl.now')?.dataset.i || 0);
     for (let i = startAt; i < s.lines.length && playing; i++) { if (!(await line(i))) break; await sleep(300); }
     playing = false; btn.innerHTML = I.play + 'Nghe truyện'; rd.querySelectorAll('.rl').forEach(x => x.classList.remove('now'));
-    s.gloss.forEach(g => learnWord(g[0])); save();
+    s.gloss.forEach(g => learnWord(g[0], { py: g[1], vi: g[2] })); save();
   };
   rd.onclick = e => {
     const w = e.target.closest('.w'); const rl = e.target.closest('.rl'); if (!rl) return;
     const i = +rl.dataset.i;
     if (w && !w.classList.contains('pu')) {
-      const t = s.lines[i][0][+w.dataset.i]; const g = s.gloss.find(x => x[0] === t[0]); const d = DICT[t[0]] || (g && { py: g[1], vi: g[2] });
+      const t = s.lines[i][0][+w.dataset.i]; const g = s.gloss.find(x => x[0] === t[0]); const d = lookup(t[0]) || (g && { py: g[1], vi: g[2] });
       A.say(t[0]);
       sheet('<div class="big" style="padding:4px 0"><span class="py">' + esc(t[1] || '') + '</span><span class="hz">' + esc(t[0]) + '</span><span class="vi">' + esc(d?.vi || 'Chạm “Nghe câu” để nghe trong ngữ cảnh') + '</span></div><div style="display:flex;gap:10px"><button class="btn ghost w" id="wpl">' + I.play + 'Nghe từ</button><button class="btn w" id="wsv"' + (d ? '' : ' disabled') + '>Lưu ôn tập</button></div><button class="btn ghost w" style="margin-top:10px" id="wln">Nghe câu</button>');
       $('#wpl').onclick = () => A.say(t[0]); $('#wln').onclick = () => { $('#sheet').hidden = true; line(i); };
-      if (d) $('#wsv').onclick = () => { if (!DICT[t[0]]) DICT[t[0]] = { py: t[1], vi: d.vi }; learnWord(t[0]); save(); $('#sheet').hidden = true; toast('Đã lưu ' + t[0] + ' vào Ôn từ'); };
+      if (d) $('#wsv').onclick = () => { learnWord(t[0], { py: d.py || t[1], vi: d.vi }); save(); $('#sheet').hidden = true; toast('Đã lưu ' + t[0] + ' vào Ôn từ'); };
       return;
     }
     playing = false; btn.innerHTML = I.play + 'Nghe truyện'; line(i);
@@ -893,7 +1018,7 @@ function shadowMode(L) {
     sheet('<div class="kind">Đọc theo · câu ' + (i + 1) + '/' + s.lines.length + '</div><div class="card ' + cls() + '" id="shc" style="margin:8px 0">' + sentHTML(l[0]) + '<div class="tr">' + esc(l[1]) + '</div></div><div class="prow"><button class="play sm" id="spl">' + I.play + '</button><button class="play sm" id="sps">' + I.slow + '</button></div>' + speakBox(l[0]) + '<div style="display:flex;gap:10px;margin-top:14px"><button class="btn ghost w" id="sprev"' + (i ? '' : ' disabled') + '>Câu trước</button><button class="btn w" id="snext">' + (i < s.lines.length - 1 ? 'Câu sau' : 'Xong') + '</button></div>');
     $('#spl').onclick = () => playToks(l[0], $('#shc')); $('#sps').onclick = () => playToks(l[0], $('#shc'), { rate: S.set.rate * 0.7 });
     wireSpeak(l[0], () => {});
-    $('#sprev').onclick = () => { i--; draw(); }; $('#snext').onclick = () => { if (i < s.lines.length - 1) { i++; draw(); } else { $('#sheet').hidden = true; D.stop(); } };
+    $('#sprev').onclick = () => { M.abort(); i--; draw(); }; $('#snext').onclick = () => { M.abort(); if (i < s.lines.length - 1) { i++; draw(); } else { $('#sheet').hidden = true; D.stop(); } };
     setTimeout(() => playToks(l[0], $('#shc')), 250);
   };
   draw(); void box;
@@ -994,7 +1119,8 @@ function strokeSheet(word) {
     const box = $('#hw'); const size = Math.min(280, box.parentElement.clientWidth - 20);
     const cs = getComputedStyle(document.body); const ink = cs.color;
     hw = HanziWriter.create(box, chars[ci], { width: size, height: size, padding: 10, showOutline: true, strokeColor: ink, radicalColor: '#d7322b', outlineColor: 'rgba(150,120,110,.25)', highlightColor: '#f6b400', drawingColor: '#d7322b', strokeAnimationSpeed: 1.2, delayBetweenStrokes: 250,
-      charDataLoader: (c, ok, bad) => fetch('hz/' + c + '.json').then(r => r.json()).then(ok, bad) });
+      charDataLoader: (c, ok, bad) => fetch('hz/' + c + '.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(ok, bad),
+      onLoadCharDataError: () => { const n = $('#hwn'); if (n) n.textContent = 'Chưa tải được nét của chữ này. Kiểm tra mạng rồi thử lại.'; } });
     hw.animateCharacter();
     $('#hwa').onclick = () => { hw.cancelQuiz?.(); hw.showCharacter(); hw.animateCharacter(); $('#hwn').textContent = 'Xem thứ tự nét, rồi bấm Tự viết và vẽ từng nét bằng ngón tay.'; };
     $('#hwq').onclick = () => { $('#hwn').textContent = 'Vẽ từng nét theo đúng thứ tự. Sai 3 lần app sẽ gợi ý.'; hw.quiz({ showHintAfterMisses: 3, onComplete: d => { sfx(d.totalMistakes <= 2 ? 'win' : 'ok'); $('#hwn').textContent = 'Xong chữ ' + chars[ci] + ', sai ' + d.totalMistakes + ' nét.' + (ci < chars.length - 1 ? ' Chuyển sang chữ tiếp theo nhé.' : ''); if (ci < chars.length - 1) setTimeout(() => { ci++; draw(); }, 1400); addXP(1); } }); };
@@ -1004,10 +1130,11 @@ function strokeSheet(word) {
 
 /* ---------- review ---------- */
 const BOX = [0, 1, 3, 7, 14, 30];
-let RQ = [], rflip = false;
+let RQ = [], RQday = '', rflip = false;
 function renderReview() {
   const all = Object.entries(S.words).filter(([z]) => DICT[z]);
   const due = all.filter(([, v]) => v.due <= Date.now());
+  if (RQday !== today()) { RQ = []; RQday = today(); }
   if (!RQ.length) RQ = shuffle(due.map(([z]) => z)).slice(0, 20);
   const el = $('#rv');
   if (!all.length) { el.innerHTML = '<div class="card" style="text-align:center;padding:28px"><div class="zh" style="font-size:48px;color:var(--red)">复习</div><p>Chưa có từ nào để ôn. Học bài đầu tiên, từ mới sẽ vào đây.</p><a class="btn" href="#learn">Đi học bài 1</a></div>' + practiceHTML(); wirePractice(); return; }
@@ -1032,9 +1159,16 @@ function renderPlan() {
   $('#weeks').innerHTML = W.map(([a, b], k) => '<div class="wkr"><b>' + a + '</b><div>' + esc(b) + (done >= (k + 1) * 3 ? ' <b style="color:var(--ok)">· xong</b>' : '') + '</div></div>').join('');
   $('#pSteps').innerHTML = segHTML();
   const seg = (k, opts) => '<span class="seg" data-k="' + k + '">' + opts.map(([v, n]) => '<button data-v="' + v + '" class="' + (String(S.set[k]) === String(v) ? 'on' : '') + '">' + n + '</button>').join('') + '</span>';
-  $('#sets').innerHTML = '<div class="set"><span>Tốc độ đọc</span>' + seg('rate', [[0.7, 'Chậm'], [1, 'Vừa'], [1.2, 'Nhanh']]) + '</div><div class="set"><span>Hiện pinyin</span>' + seg('py', [[true, 'Có'], [false, 'Không']]) + '</div><div class="set"><span>Hiện bản dịch</span>' + seg('tr', [[true, 'Có'], [false, 'Không']]) + '</div><div class="set"><span>Giọng đọc</span>' + seg('engine', [['auto', 'Tự động'], ['browser', 'Trình duyệt'], ['claude', 'Claude']]) + '</div><div class="set"><span>Thử giọng</span><button class="btn ghost" id="tst">' + I.play + '你好，我们开始吧</button></div>';
+  $('#sets').innerHTML = '<div class="set"><span>Tốc độ đọc</span>' + seg('rate', [[0.7, 'Chậm'], [1, 'Vừa'], [1.2, 'Nhanh']]) + '</div><div class="set"><span>Hiện pinyin</span>' + seg('py', [[true, 'Có'], [false, 'Không']]) + '</div><div class="set"><span>Hiện bản dịch</span>' + seg('tr', [[true, 'Có'], [false, 'Không']]) + '</div><div class="set"><span>Giọng đọc</span>' + seg('engine', [['auto', 'Tự động'], ['browser', 'Trình duyệt'], ['claude', 'Claude']]) + '</div><div class="set"><span>Thử giọng</span><button class="btn ghost" id="tst">' + I.play + '你好，我们开始吧</button></div>'
+    + (A.voices.length > 1 ? '<div class="set"><span>Chọn giọng</span><select id="vsel">' + A.voices.map(v => '<option value="' + esc(v.voiceURI) + '"' + (A.voice === v ? ' selected' : '') + '>' + esc(v.name) + '</option>').join('') + '</select></div>' : '')
+    + (M.ok ? '<div class="set"><span>Micro</span><button class="btn ghost" id="mtest">' + I.mic + 'Kiểm tra micro</button></div>' : '')
+    + '<details class="note help"><summary>Không nghe thấy tiếng?</summary>Gạt nút im lặng bên hông iPhone lên (không còn vạch cam) và tăng âm lượng. Nếu vừa luyện nói mà tiếng đọc nhỏ đi, hãy đóng hẳn app rồi mở lại. Đeo tai nghe cũng được.</details>'
+    + '<h2 style="font-size:20px;margin:26px 0 6px">Sao lưu tiến độ</h2><p class="note" style="text-align:left;margin:0 0 10px">Tiến độ chỉ lưu trong máy này. App trên Màn hình chính và Safari lưu riêng nhau. Hãy sao lưu mỗi tuần để không mất khi xoá dữ liệu.' + (S.lastBackup ? ' Lần gần nhất: ' + new Date(S.lastBackup).toLocaleDateString('vi-VN') + '.' : '') + '</p><div class="backup"><button class="btn ghost" id="bkx">Sao lưu</button><button class="btn ghost" id="bkc">Sao chép mã</button><button class="btn ghost" id="bki">Khôi phục</button></div>';
   document.querySelectorAll('#sets .seg').forEach(sg => sg.onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = sg.dataset.k; let v = b.dataset.v; v = v === 'true' ? true : v === 'false' ? false : isNaN(+v) ? v : +v; S.set[k] = v; save(); renderPlan(); });
   $('#tst').onclick = () => A.say('你好，我们开始吧。');
+  if ($('#vsel')) $('#vsel').onchange = e => { S.set.voice = e.target.value; A.voice = A.voices.find(v => v.voiceURI === S.set.voice) || A.voice; save(); A.say('你好，我们开始吧。'); };
+  if ($('#mtest')) $('#mtest').onclick = micTest;
+  $('#bkx').onclick = exportBackup; $('#bkc').onclick = copyBackup; $('#bki').onclick = restoreSheet;
   renderVoiceWarn();
 }
 function renderVoiceWarn() {
@@ -1044,16 +1178,92 @@ function renderVoiceWarn() {
   w.textContent = e ? 'Máy này không có giọng đọc tiếng Trung sẵn. Nếu không nghe thấy tiếng, hãy mở bằng Chrome/Edge, hoặc cài gói giọng tiếng Trung trong cài đặt ngôn ngữ của máy.' : 'Trình duyệt này không hỗ trợ đọc thành tiếng.';
 }
 
+/* ---------- mic self-test ---------- */
+function micTest() {
+  sheet('<h2 style="font-size:22px">Kiểm tra micro</h2><p class="note" style="text-align:left">Nói “你好，我是学生” trong 4 giây.</p><div class="lvl"><i id="mtl"></i></div><p class="heard" id="mtt">Đang mở micro...</p><p class="note" id="mtr" style="text-align:left"></p><button class="btn w" id="mtx">Đóng</button>');
+  let peak = 0;
+  $('#mtx').onclick = () => { M.abort(); $('#sheet').hidden = true; };
+  M.start({ onLevel: v => { peak = Math.max(peak, v); const l = $('#mtl'); if (l) l.style.width = Math.min(100, v * 500) + '%'; }, onText: t => { const e = $('#mtt'); if (e) e.textContent = t; } }).then(() => {
+    const e = $('#mtt'); if (e) e.textContent = 'Đang nghe...';
+    setTimeout(async () => {
+      const r = await M.stop(); const o = $('#mtr'); if (!r || !o) return;
+      const hasSR = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+      o.innerHTML = 'Micro: ' + (peak > 0.015 ? 'nghe thấy giọng bạn, tốt.' : 'rất nhỏ hoặc không có tiếng.') + '<br>Nhận dạng chữ: ' + (r.text ? '“' + esc(r.text) + '”' : r.srErr ? 'lỗi “' + esc(r.srErr) + '”, app sẽ chỉ chấm thanh điệu.' : hasSR ? 'chưa nhận ra chữ nào.' : 'máy không hỗ trợ, app sẽ chỉ chấm thanh điệu.');
+      if ($('#mtt')) $('#mtt').textContent = '';
+    }, 4000);
+  }).catch(e => { const t = $('#mtt'); if (t && e?.name !== 'AbortError') t.textContent = e?.name === 'NotAllowedError' ? 'Chưa được phép dùng micro. Vào Cài đặt › Safari › Micro.' : 'Không mở được micro (' + esc(e?.name || 'lỗi') + ').'; });
+}
+
+/* ---------- backup / restore ---------- */
+const b64enc = t => { const u = new TextEncoder().encode(t); let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s); };
+const b64dec = t => new TextDecoder().decode(Uint8Array.from(atob(t.replace(/\s+/g, '')), c => c.charCodeAt(0)));
+function backupText() { S.lastBackup = Date.now(); save(); return JSON.stringify({ app: 'hoa-hsk', v: 1, at: Date.now(), S }); }
+async function exportBackup() {
+  const txt = backupText(), name = 'hoc-tieng-hoa-' + today() + '.json';
+  try { const f = new File([txt], name, { type: 'application/json' }); if (navigator.canShare?.({ files: [f] })) { await navigator.share({ files: [f], title: 'Sao lưu Học tiếng Hoa' }); renderPlan(); return; } } catch (e) { if (e?.name === 'AbortError') return; }
+  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'application/json' })); a.download = name; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); toast('Đã tạo file sao lưu.'); } catch (e) { toast('Không tạo được file, hãy dùng Sao chép mã.'); }
+  renderPlan();
+}
+async function copyBackup() {
+  const code = b64enc(backupText());
+  try { await navigator.clipboard.writeText(code); toast('Đã chép mã sao lưu. Dán vào Ghi chú để giữ.'); }
+  catch (e) { sheet('<h2 style="font-size:22px">Mã sao lưu</h2><p class="note" style="text-align:left">Chạm giữ để chọn tất cả rồi sao chép.</p><textarea id="bkcode" readonly rows="6" style="width:100%">' + esc(code) + '</textarea>'); }
+  renderPlan();
+}
+function mergeState(cur, inc) {
+  const out = { ...cur, set: { ...cur.set }, done: { ...cur.done }, days: { ...cur.days }, words: { ...cur.words } };
+  out.xp = Math.max(+cur.xp || 0, +inc.xp || 0);
+  for (const [k, v] of Object.entries(inc.done || {})) { const o = out.done[k]; if (!o || (v.stars || 0) > (o.stars || 0) || ((v.stars || 0) === (o.stars || 0) && (v.at || 0) > (o.at || 0))) out.done[k] = v; }
+  for (const [k, v] of Object.entries(inc.days || {})) out.days[k] = Math.max(out.days[k] || 0, +v || 0);
+  for (const [k, v] of Object.entries(inc.words || {})) { const o = out.words[k]; if (!o || (v.b || 0) > (o.b || 0) || ((v.b || 0) === (o.b || 0) && (v.due || 0) > (o.due || 0))) out.words[k] = { ...(o || {}), ...v }; }
+  out.lastBackup = Math.max(cur.lastBackup || 0, inc.lastBackup || 0);
+  return out;
+}
+function importBackup(txt) {
+  let o; try { const t = String(txt || '').trim(); o = JSON.parse(t.startsWith('{') ? t : b64dec(t)); } catch (e) { toast('File hoặc mã sao lưu không đúng.'); return false; }
+  const inc = o && o.app === 'hoa-hsk' ? o.S : o;
+  if (!inc || typeof inc !== 'object' || typeof inc.done !== 'object' || typeof inc.words !== 'object') { toast('File hoặc mã sao lưu không đúng.'); return false; }
+  S = mergeState(S, inc);
+  for (const [z, w] of Object.entries(S.words)) if (!DICT[z]) { const g = lookup(z) || (w.vi ? { py: w.py || '', vi: w.vi } : null); if (g) DICT[z] = g; }
+  RQ = []; save(); render();
+  toast('Đã khôi phục: ' + Object.keys(S.done).length + ' bài, ' + Object.keys(S.words).length + ' từ.');
+  return true;
+}
+function restoreSheet() {
+  sheet('<h2 style="font-size:22px">Khôi phục tiến độ</h2><p class="note" style="text-align:left">Chọn file sao lưu (.json) hoặc dán mã sao lưu. Tiến độ sẽ được gộp, không mất bài đã học trên máy này.</p><button class="btn ghost w" id="bkpick">Chọn file sao lưu</button><input type="file" id="bkf" accept="application/json,.json,text/plain" hidden><textarea id="bkt" rows="4" placeholder="Hoặc dán mã sao lưu vào đây" style="width:100%;margin-top:12px"></textarea><button class="btn w" id="bkgo" style="margin-top:10px">Khôi phục</button>');
+  $('#bkpick').onclick = () => $('#bkf').click();
+  $('#bkf').onchange = async e => { const f = e.target.files?.[0]; if (f && importBackup(await f.text())) $('#sheet').hidden = true; };
+  $('#bkgo').onclick = () => { if (importBackup($('#bkt').value)) $('#sheet').hidden = true; };
+}
+window.__backup = { mergeState, importBackup, backupText };
+
+/* ---------- offline: service worker ---------- */
+let swReg = null, pendingReload = false;
+if ('serviceWorker' in navigator && window.top === window.self && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  let had = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js').then(r => { swReg = r; }).catch(() => {});
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!had) { had = true; return; }
+    if ($('#ov').hidden && $('#sheet').hidden) location.reload(); else pendingReload = true;
+  });
+}
+
 /* ---------- routing ---------- */
 function route() {
   const v = (location.hash || '#learn').slice(1); const ok = ['learn', 'stories', 'review', 'plan'].includes(v) ? v : 'learn';
   for (const k of ['learn', 'stories', 'review', 'plan']) $('#v-' + k).hidden = k !== ok;
+  if (!$('#sheet').hidden && $('#ov').hidden) { $('#sheet').hidden = true; M.abort(); }
   document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.v === ok));
   if (ok === 'review') { tickMinutes(true); renderReview(); } else if ($('#ov').hidden) tickMinutes(false);
   window.scrollTo(0, 0);
 }
 addEventListener('hashchange', route);
-document.addEventListener('visibilitychange', () => { if (document.hidden) { tickMinutes(false); save(); } else if (!$('#ov').hidden || location.hash === '#review') tickMinutes(true); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { tickMinutes(false); M.abort(); save(); return; }
+  try { if (A.ws?.paused) A.ws.resume(); } catch (e) {}
+  swReg?.update?.().catch(() => {});
+  if (!$('#ov').hidden || location.hash === '#review') tickMinutes(true);
+});
 addEventListener('claude:export', e => e.detail.setRows('#path', DATA.map(L => ({ 'Bài': L.id, 'Chủ đề': L.zh + ' · ' + L.vi, 'Mục tiêu': L.goal, 'Từ mới': L.words.map(w => w[0] + ' ' + w[1] + ' ' + w[2]).join('; '), 'Đã học': S.done[L.id] ? S.done[L.id].stars + ' sao' : '' }))));
 
 A.init(); D.init(); render(); route();
